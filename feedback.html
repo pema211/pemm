@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EQUIFY | Feedback</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .feedback-container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .feedback-container h2 {
+            text-align: center;
+            color: #351451;
+            margin-bottom: 15px;
+        }
+
+        .feedback-container p {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .feedback-container label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        .feedback-container input,
+        .feedback-container textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c9b5d8;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        .feedback-container textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .feedback-container button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            background: #6b35a0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .feedback-container button:hover {
+            background: #351451;
+        }
+
+        .thank-you {
+            display: none;
+            text-align: center;
+            color: #351451;
+            background: #f1e6fa;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">equify.</a>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="learn.html">LEARN</a>
+        <a href="stories.html">STORIES</a>
+        <a href="games.html">GAMES</a>
+        <a href="survey.html">SURVEY</a>
+        <a href="speakup.html">SPEAK UP</a>
+        <a href="tips.html">DAILY TIPS</a>
+    </nav>
+</header>
+
+<main class="feedback-container">
+
+    <h2>Share Your Feedback 💜</h2>
+
+    <p>
+        Your voice matters! Share your thoughts and suggestions
+        to help us make EQUIFY better.
+    </p>
+
+    <form id="feedbackForm"
+          action="https://formspree.io/f/mvkrdzkg"
+          method="POST">
+
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name"
+               placeholder="Enter your name">
+
+        <label for="email">Your Email (Optional)</label>
+        <input type="email" id="email" name="email"
+               placeholder="Enter your email">
+
+        <label for="message">Your Suggestion</label>
+        <textarea id="message" name="message"
+                  placeholder="Write your thoughts here..."
+                  required></textarea>
+
+        <button type="submit">Submit Suggestion</button>
+
+    </form>
+
+    <div class="thank-you" id="thankYou">
+        <h3>Thank You! 💜</h3>
+        <p>Your suggestion has been submitted successfully.</p>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 EQUIFY | Every Voice Matters</p>
+</footer>
+
+<script>
+    const form = document.getElementById("feedbackForm");
+    const thankYou = document.getElementById("thankYou");
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const button = form.querySelector("button");
+        button.disabled = true;
+        button.textContent = "Submitting...";
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+                form.style.display = "none";
+                thankYou.style.display = "block";
+            } else {
+                alert("Sorry! Your suggestion could not be submitted. Please try again.");
+                button.disabled = false;
+                button.textContent = "Submit Suggestion";
+            }
+
+        } catch (error) {
+            alert("Something went wrong. Please check your internet connection and try again.");
+            button.disabled = false;
+            button.textContent = "Submit Suggestion";
+        }
+    });
+</script>
+
+</body>
+</html>
